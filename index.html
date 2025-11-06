@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Bézier Curve Physics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Interactive Bézier Curve Physics</h1>
+    <p>Move your mouse or enable device motion on iOS to influence the control points.</p>
+  </header>
+
+  <main>
+    <div id="canvas-wrap">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <aside id="controls">
+      <div class="panel">
+        <h2>Display</h2>
+        <label><input type="checkbox" id="showTangents" checked> Show Tangents</label><br>
+        <label><input type="checkbox" id="showControlLines" checked> Show Control Lines</label><br>
+        <label><input type="checkbox" id="showControlPoints" checked> Show Control Points</label>
+      </div>
+
+      <div class="panel">
+        <h2>Physics</h2>
+        <label>Spring (k): <span id="kVal">120</span></label>
+        <input id="k" type="range" min="10" max="600" value="120">
+        <label>Damping (c): <span id="cVal">18</span></label>
+        <input id="c" type="range" min="0" max="60" value="18">
+        <label>Max Velocity: <span id="vMaxVal">2000</span></label>
+        <input id="vMax" type="range" min="50" max="5000" value="2000">
+        <label>Curve Detail: <span id="detailVal">120</span></label>
+        <input id="detail" type="range" min="20" max="400" value="120">
+      </div>
+
+      <div class="panel">
+        <h2>Input</h2>
+        <button id="gyroBtn">Enable Gyro</button>
+        <div id="gyroStatus">Gyro: not enabled</div>
+        <label><input type="radio" name="inputMode" value="mouse" checked> Mouse</label>
+        <label><input type="radio" name="inputMode" value="gyro"> Gyro</label>
+        <div class="note">If using iOS, Safari requires permission and "Motion & Orientation Access" enabled in Settings.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Controls</h2>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <footer class="panel">
+        <small>Frame-rate independent physics, velocity clamping, responsive canvas, and robust permission flow.</small>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
