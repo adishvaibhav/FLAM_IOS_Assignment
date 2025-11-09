@@ -68,4 +68,4 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-It is also hosted on vercel so you can access it here: [Bézier Curve Demo]()
+It is also hosted on vercel so you can access it here: [Bézier Curve Demo](https://flam-ios-assignment.vercel.app/)
